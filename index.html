@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="weatherBackground" class="weather-bg"></div>
+  <div class="container">
+
+    <h1>🌤 Weather Dashboard</h1>
+
+    <!-- Top Controls -->
+    <div class="top-controls">
+      <button onclick="toggleTheme()">🌙 Toggle</button>
+      <button onclick="getCurrentLocation()">📍 My Location</button>
+    </div>
+
+    <!-- Search Box -->
+    <div class="search-box">
+      <input 
+        type="text" 
+        id="cityInput" 
+        placeholder="Enter city name..." 
+        onkeypress="if(event.key==='Enter') getWeather()"
+      />
+      <button onclick="getWeather()">Search</button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="loading" style="display:none;">
+      Loading...
+    </div>
+
+    <!-- Weather Card -->
+    <div id="weatherCard" class="weather-card hidden">
+      <h2 id="cityName"></h2>
+      <img id="weatherIcon" alt="Weather Icon" />
+      <p id="temperature"></p>
+      <p id="description"></p>
+
+      <!-- Extra Info -->
+      <div class="extra-info">
+        <div>💨 Wind: <span id="wind"></span></div>
+        <div>💧 Humidity: <span id="humidity"></span></div>
+        <div>🌡 Pressure: <span id="pressure"></span></div>
+      </div>
+    </div>
+
+    <!-- Forecast -->
+    <div id="forecast" class="forecast"></div>
+
+    <!-- Chart Section -->
+    <div class="chart-container">
+      <canvas id="tempChart"></canvas>
+    </div>
+
+    <!-- Rain Sound -->
+    <audio id="rainSound" src="rain.mp3"></audio>
+
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+
+</body>
+</html>
